@@ -1,0 +1,138 @@
+<!-- Hero Banner -->
+        <section id="home"
+                 class="hero-banner relative min-h-[520px] md:min-h-[620px] flex items-center overflow-hidden"
+                 style="background-image: url('/image/velora_hero.png');">
+
+            <div class="hero-overlay absolute inset-0"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-12 py-16">
+
+                <p class="text-xs md:text-sm uppercase tracking-[0.3em] text-[#967447] mb-5">
+                    The Art of Fragrance
+                </p>
+
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-semibold leading-tight max-w-lg mb-6">
+                    Discover Your
+                    <span class="block">Signature Scent</span>
+                </h1>
+
+                <p class="text-base md:text-lg leading-8 text-[#62594F] max-w-md mb-8">
+                    Beyond fragrance, an expression of elegance and a reflection of you.
+                </p>
+
+                <a href="#collections"
+                   class="inline-block bg-[#292520] text-white px-8 py-3.5 hero-button">
+                    Explore Collection
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- Our Collections -->
+<section id="collections"
+         class="our-collections max-w-7xl mx-auto px-5 md:px-8 py-14 md:py-16">
+
+    <div class="text-center mb-12">
+
+        <h2 class="text-3xl md:text-4xl font-semibold">
+            Our Collections
+        </h2>
+
+        <p class="text-[#806A50] mt-4 max-w-xl mx-auto leading-7">
+            Explore distinctive fragrances designed for every personality and occasion.
+        </p>
+
+    </div>
+
+    <!-- Men's Fragrances -->
+    <section id="men" class="collection-section mb-16">
+
+        <h3 class="text-2xl md:text-3xl font-semibold mb-7">
+            Men's Fragrances
+        </h3>
+
+        <div class="product-grid grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-7">
+
+            <% men.forEach(function (product) { %>
+            <article class="product-card">
+
+                <a href="/product/<%= product.id %>" class="product-image-link">
+                    <img src="/image/<%= product.image %>"
+                         alt="VELORA <%= product.name %> perfume">
+                </a>
+
+                <h4><%= product.name %></h4>
+                <p><%= formatPrice(product.price) %></p>
+
+                <button type="button" class="product-action">
+                    Add to Cart
+                </button>
+
+            </article>
+            <% }); %>
+
+        </div>
+    </section>
+
+    <!-- Women's Fragrances -->
+    <section id="women" class="collection-section mb-16">
+
+        <h3 class="text-2xl md:text-3xl font-semibold mb-7">
+            Women's Fragrances
+        </h3>
+
+        <div class="product-grid grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-7">
+
+            <% women.forEach(function (product) { %>
+            <article class="product-card">
+
+                <a href="/product/<%= product.id %>" class="product-image-link">
+                    <img src="/image/<%= product.image %>"
+                         alt="VELORA <%= product.name %> perfume">
+                </a>
+
+                <h4><%= product.name %></h4>
+                <p><%= formatPrice(product.price) %></p>
+
+                <button type="button" class="product-action">
+                    Add to Cart
+                </button>
+
+            </article>
+            <% }); %>
+
+        </div>
+    </section>
+
+    <!-- Unisex Fragrances -->
+    <section id="unisex" class="collection-section mb-8">
+
+        <h3 class="text-2xl md:text-3xl font-semibold mb-7">
+            Unisex Fragrances
+        </h3>
+
+        <div class="product-grid grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-7">
+
+            <% unisex.forEach(function (product) { %>
+            <article class="product-card">
+
+                <a href="/product/<%= product.id %>" class="product-image-link">
+                    <img src="/image/<%= product.image %>"
+                         alt="VELORA <%= product.name %> perfume">
+                </a>
+
+                <h4><%= product.name %></h4>
+                <p><%= formatPrice(product.price) %></p>
+
+                <button type="button" class="product-action">
+                    Add to Cart
+                </button>
+
+            </article>
+            <% }); %>
+
+        </div>
+    </section>
+
+</section>

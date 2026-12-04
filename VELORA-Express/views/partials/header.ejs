@@ -1,0 +1,80 @@
+<!-- Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-[#E8DFD2]">
+
+        <div class="header-inner max-w-7xl mx-auto px-5 md:px-8 py-3 flex items-center justify-between gap-4">
+
+            <!-- Logo -->
+            <a href="/"
+               class="flex items-center gap-3 no-underline text-[#292520] shrink-0">
+
+                <img src="/image/velora_golden_ribbon_monogram.jpg"
+                     alt="VELORA Logo"
+                     class="w-11 h-11 md:w-14 md:h-14 rounded-full object-cover">
+
+                <span class="text-2xl md:text-3xl font-bold tracking-widest">
+                    VELORA
+                </span>
+            </a>
+
+            <!-- Hamburger -->
+            <input type="checkbox"
+                   id="menu-toggle"
+                   class="menu-toggle-input"
+                   aria-label="Toggle navigation">
+
+            <label for="menu-toggle"
+                   class="menu-button lg:hidden cursor-pointer p-2 hover:bg-[#F0E8DD] rounded"
+                   aria-label="Toggle navigation">
+
+                <svg class="w-7 h-7"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M4 7h16M4 12h16M4 17h16">
+                    </path>
+                </svg>
+            </label>
+
+            <!-- Navigation -->
+            <nav aria-label="Main navigation"
+                 class="main-nav absolute top-full left-0 w-full bg-white border-b border-[#E8DFD2] shadow-md lg:shadow-none lg:border-0 lg:bg-transparent lg:static lg:w-auto">
+
+                <ul class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-6 px-5 py-4 lg:p-0 text-sm font-medium">
+
+                    <li><a href="/" class="block py-2">Home</a></li>
+                    <li><a href="/#men" class="block py-2">Men</a></li>
+                    <li><a href="/#women" class="block py-2">Women</a></li>
+                    <li><a href="/#unisex" class="block py-2">Unisex</a></li>
+                    <li><a href="/#collections" class="block py-2">Shop All</a></li>
+
+                </ul>
+            </nav>
+
+            <!-- Cart -->
+            <a href="/#collections"
+               aria-label="Shopping cart, 0 items"
+               class="cart-link relative shrink-0 p-2 flex items-center gap-1">
+
+                <svg class="w-6 h-6 md:w-7 md:h-7"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <path d="M5 8h14l1 12H4L5 8Z"></path>
+                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+                </svg>
+
+                <span class="text-sm font-medium">Cart</span>
+
+                <span class="cart-count absolute top-0 right-0 w-4 h-4 rounded-full bg-[#B49463] text-white text-[10px] flex items-center justify-center">
+                    0
+                </span>
+            </a>
+
+        </div>
+    </header>
