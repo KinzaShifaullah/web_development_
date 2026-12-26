@@ -1,0 +1,29 @@
+<section id="product-detail-container" class="product-details">
+    <div class="product-top-grid">
+        <div class="detail-image">
+            <img src="/images/<%= product.image %>" alt="VELORA <%= product.name %> perfume bottle">
+        </div>
+        <div class="product-info">
+            <p class="product-subtitle">VELORA SIGNATURE COLLECTION</p>
+            <h1><%= product.name %></h1>
+            <p class="product-price">Rs. <%= Number(product.price).toLocaleString("en-US") %></p>
+            <label for="quantity-<%= product.id %>">Quantity</label>
+            <input type="number" id="quantity-<%= product.id %>" name="quantity" min="1" value="1">
+            <button type="button" class="detail-add-button"
+                    data-id="<%= product.id %>"
+                    data-name="<%= product.name %>"
+                    data-price="<%= product.price %>"
+                    data-image="<%= product.image %>">Add to Cart</button>
+        </div>
+    </div>
+    <div class="product-description">
+        <h2>Product Description</h2>
+        <% product.description.forEach((paragraph) => { %>
+            <p><%= paragraph %></p>
+        <% }) %>
+        <p><strong>Fragrance character:</strong> <%= product.character %></p>
+    </div>
+</section>
+<section class="text-center px-5 pb-14">
+    <a href="/#collections" class="continue-btn">Continue Shopping</a>
+</section>
