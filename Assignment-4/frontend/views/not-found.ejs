@@ -1,0 +1,8 @@
+<section class="max-w-xl mx-auto px-5 py-24 text-center">
+    <p class="text-xs uppercase tracking-[0.28em] text-[#9C4F66] mb-3">Error 404</p>
+    <h1 class="text-4xl font-semibold mb-4"><%= typeof title !== "undefined" ? title : "Page Not Found" %></h1>
+    <p class="text-sm text-[#6B5566] leading-7 mb-8">
+        <%= typeof message !== "undefined" ? message : "The requested page is not available." %>
+    </p>
+    <a href="/#collections" class="continue-btn">Back to Collection</a>
+</section>

@@ -1,0 +1,60 @@
+<div class="max-w-7xl mx-auto px-5 md:px-8 py-12 md:py-16">
+        <div class="text-center mb-10">
+            <p class="text-xs uppercase tracking-[0.28em] text-[#9C4F66] mb-3">VELORA Fragrance</p>
+            <h1 class="text-3xl md:text-4xl font-semibold">Shopping Cart</h1>
+        </div>
+
+        <div id="empty-cart-box" class="bg-[#FFFAF9] border border-[#EFDCDD] rounded-md p-10 text-center max-w-xl mx-auto" hidden>
+            <p class="text-xl font-semibold mb-3" style="font-family: Georgia, serif;">Your cart is currently empty</p>
+            <p class="text-sm text-[#8A5566] mb-6">Explore our signature scents and add your favorites to begin your order.</p>
+            <a href="/#collections" class="inline-block bg-[#3F2A3C] text-white px-7 py-3 text-sm hover:bg-[#B76E7E] transition">Explore Collection</a>
+        </div>
+
+        <div id="cart-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <section class="lg:col-span-7 bg-[#FFFAF9] border border-[#EFDCDD] rounded-md p-6">
+                <div class="flex items-center justify-between border-b border-[#EFDCDD] pb-4 mb-5">
+                    <h2 class="text-2xl font-semibold">Selected Fragrances</h2>
+                    <span id="cart-items-summary" class="text-sm text-[#8A5566]">0 items</span>
+                </div>
+                <div id="cart-items-container" class="divide-y divide-[#EFDCDD]"></div>
+                <div class="border-t border-[#EFDCDD] mt-6 pt-5 space-y-2.5 text-sm">
+                    <div class="flex justify-between text-[#6B5566]">
+                        <span>Subtotal (<span id="summary-count">0</span> items)</span>
+                        <span id="summary-subtotal">Rs. 0</span>
+                    </div>
+                    <div class="flex justify-between text-[#6B5566]">
+                        <span>Shipping Fee <span class="text-xs text-[#9C4F66]">(Free above Rs. 10,000)</span></span>
+                        <span id="summary-shipping">Rs. 0</span>
+                    </div>
+                    <div class="flex justify-between text-lg font-semibold pt-3 border-t border-[#EFDCDD]">
+                        <span>Grand Total</span>
+                        <span id="summary-total" class="text-[#8A5566]">Rs. 0</span>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <a href="/#collections" class="inline-block text-sm text-[#8A5566] underline hover:text-[#3F2A3C]">&larr; Continue Shopping</a>
+                </div>
+            </section>
+
+            <section class="lg:col-span-5 bg-[#FFFAF9] border border-[#EFDCDD] rounded-md p-6">
+                <h2 class="text-2xl font-semibold mb-2">Checkout Details</h2>
+                <p class="text-sm text-[#8A5566] mb-6">Complete your delivery information to place your VELORA order.</p>
+                <form id="checkout-form" novalidate class="space-y-4">
+                    <div>
+                        <label for="customer-phone" class="block text-sm font-semibold mb-1.5">Phone Number</label>
+                        <input type="tel" id="customer-phone" name="phone" placeholder="e.g. +92 300 1234567 or 03001234567" class="checkout-input">
+                        <p id="error-phone" class="field-error" aria-live="polite"></p>
+                    </div>
+                    <div>
+                        <label for="customer-address" class="block text-sm font-semibold mb-1.5">Delivery Address</label>
+                        <textarea id="customer-address" name="address" rows="3" placeholder="House #, Street, Area, City" class="checkout-input"></textarea>
+                        <p id="error-address" class="field-error" aria-live="polite"></p>
+                    </div>
+                    <button type="submit" class="w-full bg-[#3F2A3C] text-white py-3.5 text-sm font-medium tracking-wide cursor-pointer hover:bg-[#B76E7E] transition">Place Order</button>
+                    <p class="text-xs text-[#8A5566] text-center">Demo checkout only. No payment is collected. Login is needed to order.</p>
+                </form>
+            </section>
+        </div>
+
+    <div id="order-success" class="order-success max-w-xl mx-auto" role="status" hidden></div>
+</div>

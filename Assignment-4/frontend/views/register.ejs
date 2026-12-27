@@ -1,0 +1,20 @@
+<section class="max-w-md mx-auto px-5 py-16">
+    <h1 class="text-3xl font-semibold text-center mb-8">Register</h1>
+    <form id="auth-form" data-mode="register" class="space-y-4">
+        <div>
+            <label for="name" class="block text-sm font-semibold mb-1.5">Full Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required class="checkout-input">
+        </div>
+        <div>
+            <label for="email" class="block text-sm font-semibold mb-1.5">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required class="checkout-input">
+        </div>
+        <div>
+            <label for="password" class="block text-sm font-semibold mb-1.5">Password (8+ with letters, numbers and a symbol)</label>
+            <input type="password" id="password" name="password" autocomplete="new-password" required class="checkout-input">
+        </div>
+        <p id="auth-message" class="field-error" aria-live="polite"></p>
+        <button type="submit" class="w-full bg-[#3F2A3C] text-white py-3 text-sm cursor-pointer">Register</button>
+    </form>
+    <p class="text-center text-sm mt-5"><a id="auth-switch" href="/login" class="underline">Already have an account? Log in</a></p>
+</section>
