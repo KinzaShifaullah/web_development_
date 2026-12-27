@@ -1,0 +1,9 @@
+body { margin: 0; padding: 40px 20px; background: #EFE6DC; color: #1F1A17; font-family: Georgia, serif; }
+header { text-align: center; }
+h1 { margin: 0; letter-spacing: 0.4em; }
+header p { color: #7A5C46; }
+#menu { max-width: 440px; margin: 28px auto; padding: 8px 28px; list-style: none; background: #1F1A17; color: #EFE6DC; border-radius: 8px; }
+#menu li { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid #4A3B31; }
+#menu li:last-child { border-bottom: none; }
+strong { color: #C9A484; }
+footer { text-align: center; font-size: 14px; color: #7A5C46; }
