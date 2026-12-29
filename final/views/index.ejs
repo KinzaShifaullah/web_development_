@@ -1,0 +1,68 @@
+<%- include("partials/header") %>
+<!-- Hero Banner -->
+<section id="home"
+         class="hero-banner relative min-h-[520px] md:min-h-[620px] flex items-center bg-cover bg-center"
+         style="background-image: url('/images/velora_hero.webp');">
+    <div class="hero-overlay absolute inset-0"></div>
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10 py-16">
+        <div class="max-w-2xl">
+            <p class="text-xs md:text-sm uppercase tracking-[0.3em] text-[#D8C5AC] mb-4">The Art of Fragrance</p>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-semibold text-white leading-tight mb-6">
+                Discover Your
+                <span class="block">Signature Scent</span>
+            </h1>
+            <p class="text-base md:text-lg text-[#F0E8DD] leading-8 mb-8">
+                A collection of refined perfumes crafted to linger, inspired by timeless elegance and modern sophistication.
+            </p>
+            <a href="#collections" class="inline-block bg-white text-[#292520] px-8 py-3.5 text-sm font-medium tracking-wide hover:bg-[#D8C5AC] transition">
+                Explore Collection
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Collections -->
+<section id="collections" class="max-w-7xl mx-auto px-5 md:px-8 py-14 md:py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs uppercase tracking-[0.28em] text-[#967447] mb-3">Our Collections</p>
+        <h2 class="text-3xl md:text-4xl font-semibold mb-4">Signature Scents for Every Mood</h2>
+        <p class="text-sm md:text-base text-[#62594F] leading-7">
+            From rich woody blends to soft florals and smooth amber, explore fragrances designed for men, women and everyone.
+        </p>
+    </div>
+
+    <% if (products.length === 0) { %>
+        <p class="no-products">No products available</p>
+    <% } else { %>
+        <% [["men", "Men's Fragrances"], ["women", "Women's Fragrances"], ["unisex", "Unisex Fragrances"]].forEach(([category, heading]) => { %>
+            <div id="<%= category %>" class="collection-section mb-16">
+                <h3 class="text-2xl font-semibold mb-6"><%= heading %></h3>
+                <div class="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <% products.filter((p) => p.category === category).forEach((product) => { %>
+                        <article class="product-card">
+                            <a href="/products/<%= product.id %>" class="product-image-link">
+                                <img src="/images/<%= product.image %>" alt="VELORA <%= product.name %> perfume">
+                            </a>
+                            <h4><a href="/products/<%= product.id %>"><%= product.name %></a></h4>
+                            <p>Rs. <%= product.price.toFixed(2) %></p>
+                            <form action="/cart/add/<%= product.id %>" method="POST" class="mt-auto">
+                                <button type="submit" class="product-action">Add to Cart</button>
+                            </form>
+                        </article>
+                    <% }) %>
+                </div>
+            </div>
+        <% }) %>
+    <% } %>
+</section>
+
+<section class="bg-[#EFE9DF] py-14 px-5">
+    <div class="max-w-4xl mx-auto text-center">
+        <p class="text-xs uppercase tracking-[0.28em] text-[#967447] mb-3">Crafted With Care</p>
+        <h2 class="text-3xl font-semibold mb-4">Every Scent Tells a Story</h2>
+        <p class="text-sm md:text-base text-[#62594F] leading-8">
+            VELORA blends expressive notes of woods, florals, spices and warm amber into refined fragrances designed for lasting impression and everyday luxury.
+        </p>
+    </div>
+</section>
+<%- include("partials/footer") %>

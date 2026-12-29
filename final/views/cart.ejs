@@ -1,0 +1,121 @@
+
+<%- include("partials/header") %>
+
+<section class="max-w-4xl mx-auto px-5 py-12">
+    <h1 class="text-4xl font-semibold text-center mb-8">
+        Shopping Cart
+    </h1>
+
+    <% if (items.length === 0) { %>
+
+        <div class="no-products">
+            <p class="mb-4">Your cart is empty.</p>
+            <a href="/#collections" class="continue-btn">
+                Back to the shop
+            </a>
+        </div>
+
+    <% } else { %>
+
+        <% items.forEach(({ product, qty, lineTotal }) => { %>
+
+            <div class="cart-item-row border-b border-[#E8DFD2]">
+
+                <img
+                    src="/images/<%= product.image %>"
+                    alt="<%= product.name %>"
+                    class="cart-item-thumb"
+                >
+
+                <div class="flex-1">
+                    <h4 class="font-semibold">
+                        <%= product.name %>
+                    </h4>
+
+                    <p class="text-sm">
+                        Rs. <%= Number(product.price).toFixed(2) %>
+                    </p>
+                </div>
+
+                <form
+                    action="/cart/update/<%= product.id %>"
+                    method="POST"
+                    class="flex gap-2"
+                >
+                    <input
+                        type="number"
+                        name="qty"
+                        value="<%= qty %>"
+                        min="1"
+                        max="<%= Math.min(maxQty, product.stock) %>"
+                        step="1"
+                        required
+                        class="checkout-input"
+                        style="width:80px"
+                        aria-label="Quantity"
+                    >
+
+                    <button type="submit" class="continue-btn">
+                        Update
+                    </button>
+                </form>
+
+                <p class="font-semibold">
+                    Rs. <%= lineTotal.toFixed(2) %>
+                </p>
+
+                <form
+                    action="/cart/remove/<%= product.id %>"
+                    method="POST"
+                >
+                    <button type="submit" class="remove-item-btn">
+                        Remove
+                    </button>
+                </form>
+
+            </div>
+
+        <% }) %>
+
+        <div class="mt-6 text-right space-y-2">
+
+            <p>
+                Subtotal:
+                Rs. <%= subtotal.toFixed(2) %>
+            </p>
+
+            <p>
+                Shipping:
+                <% if (shipping === 0) { %>
+                    <span>Free</span>
+                <% } else { %>
+                    Rs. <%= shipping.toFixed(2) %>
+                <% } %>
+            </p>
+
+            <p class="text-xl font-semibold">
+                Grand Total:
+                Rs. <%= total.toFixed(2) %>
+            </p>
+
+            <% if (needed > 0) { %>
+                <p>
+                    Add Rs. <%= needed.toFixed(2) %> more for free shipping.
+                </p>
+            <% } else { %>
+                <p>Congratulations! You have free shipping.</p>
+            <% } %>
+
+        </div>
+
+        <form action="/cart/clear" method="POST" class="mt-4">
+            <button type="submit" class="remove-item-btn">
+                Clear cart
+            </button>
+        </form>
+
+    <% } %>
+
+</section>
+
+<%- include("partials/footer") %>
