@@ -37,7 +37,7 @@
         <% [["men", "Men's Fragrances"], ["women", "Women's Fragrances"], ["unisex", "Unisex Fragrances"]].forEach(([category, heading]) => { %>
             <div id="<%= category %>" class="collection-section mb-16">
                 <h3 class="text-2xl font-semibold mb-6"><%= heading %></h3>
-                <div class="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     <% products.filter((p) => p.category === category).forEach((product) => { %>
                         <article class="product-card">
                             <a href="/products/<%= product.id %>" class="product-image-link">
